@@ -8,8 +8,8 @@ FinzTrack ("we," "our," or "the App") is committed to protecting your privacy. T
 
 ## 🔒 1. 100% Offline and Local Data Storage
 
-FinzTrack is designed with a **privacy-first, local-only architecture**. 
-* **Your Portfolio Data**: All information regarding your stock holdings, mutual fund investments, cash positions, dividends, realized profits, and historical transactions is stored locally on your device in a private SQLite database (`finztrack.db`).
+FinzTrack is designed with a **privacy-first, local-only architecture**.
+* **Your Portfolio Data**: All information regarding your stock holdings, mutual fund investments, cash positions, dividends, realized profits, other gains/losses, and historical transactions is stored locally on your device in a private SQLite database (`finztrack.db`).
 * **No Remote Servers**: We do not run, maintain, or connect to any remote servers. Your financial information is never uploaded, synced, or shared with us or any third-party cloud storage service.
 * **Full Data Control**: You are the sole custodian of your data. If you delete the App or clear its storage, all your investment history and settings are permanently erased.
 
@@ -26,15 +26,15 @@ For advanced features such as automatic parsing of password-protected contract n
 ## 🌐 3. Third-Party Network Connections
 
 The App requires an internet connection (using the `INTERNET` permission) to fetch current market prices. This is handled as follows:
-* **Yahoo Finance API**: Used to fetch current stock prices and historical Nifty index rates.
-* **AMFI (Association of Mutual Funds in India) API**: Used to fetch Mutual Fund NAVs.
+* **Yahoo Finance API**: Used to fetch current stock prices, Nifty 50 (`^NSEI`) benchmark history, and USD/INR (`USDINR=X`) exchange rates.
+* **MFAPI.in (AMFI Mutual Fund Data)**: Used to fetch Mutual Fund NAVs.
 * **Privacy of Requests**: These queries are standard, public HTTPS requests. **No personal identifying information or portfolio holdings are ever sent** to these APIs. The App simply requests prices for the specific symbols/schemes in your portfolio.
 
 ---
 
 ## 📂 4. Backups and Exported Data
 
-* **CSV Backups**: The App supports manual and automatic CSV backups stored in the device's local application document directory. 
+* **CSV Backups**: The App supports manual and automatic CSV backups stored in the device's local application document directory (including Tax Summary CSV exports).
 * **Sharing Control**: If you choose to export your backups, the destination (e.g., local storage, email, cloud drive) is entirely managed by you using the operating system's native document picker and share sheets. We have no access to these files.
 
 ---

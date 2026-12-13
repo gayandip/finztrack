@@ -2,7 +2,26 @@
 
 All notable changes to the Finztrack app will be documented in this file.
 
-## [1.8.0] - Stable (v1.8)
+## [1.9.0] - Stable (v1.9) - December 2026
+- **Expo SDK 58 & Core Stack Upgrade**:
+  - Upgraded to Expo SDK 58 (`react-native 0.88.2`, `react 19.3.0`, `typescript 6.0`, `react-native-reanimated 4.7`) with `reactCompiler` enabled.
+- **Tax Summary & Financial Year Reporting**:
+  - Added `TaxSummaryModal` on the History / Booked P&L tab with Financial Year (FY) selector, STCG/LTCG breakdowns (gross, profit, loss, charges, claimable charges), and CSV export.
+  - Added configurable `ltcg_days_threshold` setting in `EditConstantModal` for long-term capital gains classification.
+- **Other Gains, Losses & Bank Interest Estimator**:
+  - Replaced legacy One-Time Charges (`OneTimeChargesTab`, `AddEditOneTimeChargeModal`) with a unified `OtherGainsLossesTab` and `AddEditOtherGainLossModal` supporting `INTEREST`, `TAX`, `CHARGE`, and `OTHER` entry types with type/date filters and SQL summaries.
+  - Added `InterestEstimatorModal` and `interestEstimator.ts` to estimate bank interest across custom date ranges and rates with one-tap amount auto-fill.
+- **Search, Sort & Navigation UX**:
+  - Added reusable `SearchModal`, `SearchIconButton`, `SortIconButton`, and `SortToggleButton` components across list and holdings screens.
+  - Added horizontal tab swipe navigation and `ConfirmExitModal` on Android root back press (`flushDbBeforeExit`) to prevent accidental app exits.
+- **Built-In Demo Dataset & Storage Updates**:
+  - Added `demoData.ts` (`DEMO_BACKUP_ID`) with a realistic 11-table sample portfolio dataset for safe showcases and testing, and increased rolling auto-backups to 10 snapshots.
+  - Updated `db.ts` and `csvBackup.ts` with `WAL` mode, deferred post-paint startup init, and `other_gains_losses` schema, migrations, and backup/restore compatibility.
+- **Dashboard, Calculations & Release Prep**:
+  - Added 1-Year XIRR Guard (`<= 365` days returns exact Absolute Return %), Reward/Risk & Edge stats, 4-tier Win Rates, and refined `OverviewTab`, `AnalyticsTab`, `PerformanceTab`, `BenchmarkComparisonCard`, and `summary.ts`.
+  - Bumped app version to `1.9.0` (`versionCode: 5`, `buildNumber: "2"`).
+
+## [1.8.0] - Stable (v1.8) - September 2026
 - **Direct SQL Year Stats & DB Indexes**:
   - Added direct SQL aggregation (`getAggregatedYearStats`) for Calendar Year (CY) & Financial Year (FY) totals across Dividends and Charges.
 - **Lazy Sub-Tab Rendering & Cold-Start Optimization**:
@@ -20,7 +39,7 @@ All notable changes to the Finztrack app will be documented in this file.
   - Added date validation (`isValidDisplayDate`, `isFutureDate`) to parsed trade confirmation.
   - Cleaned CSV export headers and updated app icons and splash assets.
 
-## [1.7.0] - Stable (v1.7)
+## [1.7.0] - Stable (v1.7) - August 2026
 - **Inline Price & NAV Quick Update Engine**:
   - Added multi-item batch price update modal (`UpdateHoldingsPricesModal`) on Stocks and Mutual Funds tabs for quick inline editing of current stock prices and MF NAVs in a single step.
 - **Local Auto-Backups & Sandboxed Snapshot Management**:
@@ -40,7 +59,7 @@ All notable changes to the Finztrack app will be documented in this file.
   - Optimized calendar year and financial year portfolio aggregation logic.
   - Streamlined holdings interface by removing legacy manual weightage threshold modals and removed the logs and memories.
 
-## [1.6.0] - Stable (v1.6)
+## [1.6.0] - Stable (v1.6) - August 2026
 - **Corporate Actions Engine**:
   - Added support for Stock Splits, Reverse Splits, Bonus Issues, Demergers (dual cost allocation), and Mergers/Swaps preserving tax dates and charges.
   - Added real-time live impact preview modal before executing corporate actions.
@@ -77,7 +96,7 @@ All notable changes to the Finztrack app will be documented in this file.
   - Added future date validation (`isFutureDate`) to prevent invalid future snapshot logs.
   - Added detailed asset breakdown (Stocks, Mutual Funds, Cash balance) with color legends in Analytics overview card.
 
-## [1.5.0] - Stable (v1.5)
+## [1.5.0] - Stable (v1.5) - June 2026
 - **Tab Architecture & Modular Refactor**:
   - Created unified **History Tab** consolidating Booked P&L, Archived Trades, and Archived Dividends.
   - Reorganized Settings & Memories into the **Config & Logs Tab** for managing portfolio constants, price checkpoints, snapshots, and logs.
@@ -99,7 +118,7 @@ All notable changes to the Finztrack app will be documented in this file.
   - Added keyboard-avoiding views to modals and optimized splash icons.
   - Wrapped all stock and mutual fund sell operations in database transactions for crash-safe atomic writes.
 
-## [1.4.0] - Stable (v1.4)
+## [1.4.0] - Stable (v1.4) - June 2026
 - **Aesthetic & Icons Fixes**:
   - Added Android adaptive icon (`adaptive-icon.png`) to support newer Android shapes (Android 8+).
   - Modified and optimized `splash-icon.png` (removed solid background, scaled/centered logo within safe zone to prevent Android 12+ circular clipping/cut-off issue).
@@ -108,7 +127,7 @@ All notable changes to the Finztrack app will be documented in this file.
   - Cleaned up dependencies in `package.json` and `.gitignore` configurations.
   - Added build properties config in `app.json` for Android SDK 29+ compatibility and Proguard optimizations.
 
-## [1.3.0] - Stable (v1.3)
+## [1.3.0] - Stable (v1.3) - June 2026
 - **Database & Sync**:
   - Enhanced weekly automatic backup process and silent background backup validation.
   - Added validation safeguards during CSV import/export to block duplicate trade imports and prevent header parsing errors.
@@ -116,7 +135,7 @@ All notable changes to the Finztrack app will be documented in this file.
   - Added `calculations.ts` utility file for modular financial calculations.
   - Refactored API and DB interaction utility files.
 
-## [1.2.0] - Beta Release (v1.2)
+## [1.2.0] - Beta Release (v1.2) - June 2026
 - **Interactive Portfolio Visualizations**:
   - Introduced `TrendLineChart` component for dynamic portfolio valuation and growth tracking over time.
 - **Robustness & Stability**:
@@ -128,13 +147,13 @@ All notable changes to the Finztrack app will be documented in this file.
   - Configured EAS Build (`eas.json`).
   - Added Privacy Policy and comprehensive README.
 
-## [1.1.0] - Initial Beta
+## [1.1.0] - Initial Beta - June 2026
 - **Core Portfolio Enhancements**:
   - Enhanced multi-asset tracking for Stocks and Mutual Funds with tax & cost-basis allocation refinements.
 - **Contract Note PDF Parser Polish**:
   - Improved broker symbol matching and fee line-item parsing for Zerodha, Angel One, and Groww contract notes.
 
-## [1.0.0] - Foundational Release
+## [1.0.0] - Foundational Release - June 2026
 - **Base Architecture & Foundation**:
   - Established complete system architecture, core application state pipelines, local SQLite database schemas, and tab navigation framework serving as the base for all portfolio operations.
 - **Multi-Asset Portfolio Engine**:
